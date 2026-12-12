@@ -12,14 +12,12 @@ import Footer from '../Footer';
 function HomePage() {
     return ( 
         <>
-            <Navbar/>
             <Hero></Hero>
             <Awards></Awards>
             <Stats></Stats>
             <Pricing></Pricing>
             <Education/>
             <OpenAccount/>
-            <Footer/>
         </>
      );
 }

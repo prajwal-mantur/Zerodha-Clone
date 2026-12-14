@@ -1,4 +1,4 @@
-export const watchlist = [
+export const watchList = [
   { name: "INFY", price: 1555.45, percent: "-1.60%", isDown: true },
   { name: "ONGC", price: 116.8, percent: "-0.09%", isDown: true },
   { name: "TCS", price: 3194.8, percent: "-0.25%", isDown: true },

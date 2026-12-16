@@ -1,8 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Menu = () => {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const navigate = useNavigate();
+
   const [selectedMenu, setSelectedMenu] = useState(0);
   const [isProfileDropDown, setIsProfileDropDown] = useState(false);
 
@@ -12,6 +15,17 @@ const Menu = () => {
 
   const handleProfileClick = () => {
     setIsProfileDropDown(!isProfileDropDown);
+  };
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    setIsLoggedIn(!!token); //true if token exists false if not
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    setIsLoggedIn(false);
+    navigate("/login");
   };
 
   const menuClass = "menu";
@@ -92,9 +106,56 @@ const Menu = () => {
               </p>
             </li>
           </Link>
+
+          {!isLoggedIn ? (
+            <>
+              <Link
+                style={{ textDecoration: "none" }}
+                to="/signup"
+                onClick={() => handleMenuClick(6)}
+              >
+                <li>
+                  <p
+                    className={selectedMenu === 6 ? activeMenuClass : menuClass}
+                  >
+                    Signup
+                  </p>
+                </li>
+              </Link>
+              <Link
+                style={{ textDecoration: "none" }}
+                to="/login"
+                onClick={() => handleMenuClick(7)}
+              >
+                <li>
+                  <p
+                    className={selectedMenu === 7 ? activeMenuClass : menuClass}
+                  >
+                    Login
+                  </p>
+                </li>
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                style={{ textDecoration: "none" }}
+                to="/login"
+                onClick={() => handleLogout()}
+              >
+                <li>
+                  <p
+                    className={selectedMenu === 7 ? activeMenuClass : menuClass}
+                  >
+                    Logout
+                  </p>
+                </li>
+              </Link>
+            </>
+          )}
         </ul>
         <hr />
-        <div className="profile" onCanPlay={handleProfileClick}>
+        <div className="profile" onClick={handleProfileClick}>
           <div className="avatar">ZU</div>
           <p className="username">USERID</p>
         </div>

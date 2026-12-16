@@ -6,6 +6,7 @@ require("dotenv").config();
 const jwt = require("jsonwebtoken");
 
 const app = express();
+const bcrypt = require("bcryptjs");
 app.use(express.json());
 
 const bodyParser = require("body-parser");

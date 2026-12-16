@@ -1,17 +1,20 @@
 import React from "react";
 import { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import Login from "./Login";
 
 function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
+  const[error, setError] = useState("");
 
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
     try {
       const res = await axios.post("http://localhost:3002/signup", {
         email,
@@ -30,7 +33,8 @@ function Signup() {
         "Signup failed:",
         error.response?.data?.message || error.message,
       );
-      alert(error.response?.data?.message || "Signup failed");
+      const errMsg = error.response?.data?.message || error.message || "Signup Failed, try again"
+      setError(errMsg);
     }
   };
 
@@ -39,8 +43,12 @@ function Signup() {
       <div className="container mt-5">
         <div className="row justify-content-center">
           <div className="col-md-6 col-lg-4">
+            {
+              error && (
+                <div className="alert alert-danger py-2" role="alert">{error}</div>
+              )
+            }
             <form onSubmit={handleSubmit} className="">
-
               <div className="form-group mb-3">
                 <label htmlFor="exampleInputEmail1">Username</label>
                 <input
@@ -76,9 +84,17 @@ function Signup() {
                   value={password}
                 />
               </div>
-              <button type="submit" className="btn btn-primary">
-                Signup
-              </button>
+              <div className="text-center mt-3">
+                <button type="submit" className="btn btn-primary px-4">
+                  Signup
+                </button>
+                <small className="form-text text-muted d-block mt-2">
+                  Already have an account?{" "}
+                  <Link to="/login" style={{ textDecoration: "none" }}>
+                    Login
+                  </Link>
+                </small>
+              </div>
             </form>
           </div>
         </div>
